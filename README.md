@@ -34,7 +34,8 @@ python main.py
 | 3 | Controle de Pacientes — pacientes internados e leitos | Lista |
 | 4 | Controle de Especialidades — especialidades e diagnósticos (casos) | Árvore |
 | 5 | Salvar Dados — grava tudo em `dados_sistema.txt` | — |
-| 6 | Sair — pergunta se deseja salvar antes de encerrar | — |
+| 6 | Carregar Dados — carrega todos os dados em `dados_sistema.txt` | — |
+| 7 | Sair — pergunta se deseja salvar antes de encerrar | — |
 
 Cada controle tem as operações de inserir, remover, atualizar e consultar, respeitando a regra da sua estrutura.
 
