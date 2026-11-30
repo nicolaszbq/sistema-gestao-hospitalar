@@ -37,7 +37,10 @@ def salvar_dados():
                 arquivo.write("ARVORE|"+arvore_clinica_geral.nome+"|"+esp_no.nome+"\n")
             for caso_no in esp_no.subcategorias:
                 arquivo.write("ARVORE|"+arvore_clinica_geral.nome+"|"+esp_no.nome+"|"+caso_no.nome+"\n")
-
+def checar_file():
+    if os.path.exists(ARQUIVO):
+        return True
+    return False
 fila_pacientes = deque()
 pilha_prontuarios = []
 pacientes_internados = []
@@ -89,7 +92,7 @@ def carregar_dados():
                     if caso_no is None:
                         esp_no.subcategorias.append(No(caso_nome))
 
-carregar_dados()
+#carregar_dados()
 
 def mostrar_fila():
     if len(fila_pacientes) == 0:
@@ -533,7 +536,8 @@ while True:
     print("(3) - Controle de Pacientes")
     print("(4) - Controle de Especialidades")
     print("(5) - Salvar Dados")
-    print("(6) - Sair")
+    print("(6) - Carregar Dados")
+    print("(7) - Sair")
     print("======================")
 
     try:
@@ -687,6 +691,16 @@ while True:
             input("\nPressione ENTER para continuar...")
 
         elif r == 6:
+            os.system('cls' if os.name == 'nt' else 'clear')
+            if checar_file():
+                print("Carregando dados...")
+                carregar_dados()
+                print("Dados carregados com sucesso!")
+                input("\nPressione ENTER para continuar...")
+            else:
+                print("O arquivo nao existe!")
+                input("\nPressione ENTER para continuar...")
+        elif r == 7:
             resp = input("Deseja salvar os dados antes de sair? S - N: ").upper().strip()
             if resp == "S":
                 salvar_dados()
